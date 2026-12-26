@@ -7,11 +7,7 @@ def display_dataset_summary() -> None:
     """Load dataset and print shape, types, missing values, and class stats."""
     ensure_directories()
 
-    try:
-        df = load_dataset()
-    except FileNotFoundError as exc:
-        print(f"Error: {exc}")
-        return
+    df = load_dataset()
 
     print("=" * 60)
     print("CREDIT CARD FRAUD DATASET SUMMARY")
@@ -46,4 +42,7 @@ def display_dataset_summary() -> None:
 
 
 if __name__ == "__main__":
-    display_dataset_summary()
+    try:
+        display_dataset_summary()
+    except FileNotFoundError as exc:
+        raise SystemExit(f"Error: {exc}") from exc
