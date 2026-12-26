@@ -80,11 +80,7 @@ def run_eda() -> None:
     """Execute full exploratory data analysis pipeline."""
     ensure_directories()
 
-    try:
-        df = load_dataset()
-    except FileNotFoundError as exc:
-        print(f"Error: {exc}")
-        return
+    df = load_dataset()
 
     print("Generating EDA visualizations...")
     plot_class_distribution(df)
@@ -97,4 +93,7 @@ def run_eda() -> None:
 
 
 if __name__ == "__main__":
-    run_eda()
+    try:
+        run_eda()
+    except FileNotFoundError as exc:
+        raise SystemExit(f"Error: {exc}") from exc

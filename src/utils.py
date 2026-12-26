@@ -40,7 +40,8 @@ def load_dataset() -> pd.DataFrame:
     if not DATA_PATH.exists():
         raise FileNotFoundError(
             f"Dataset not found at {DATA_PATH}. "
-            "Place creditcard.csv in the data/ directory."
+            "Download from https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud "
+            "and extract creditcard.csv into the data/ directory."
         )
     return pd.read_csv(DATA_PATH)
 

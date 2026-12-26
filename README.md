@@ -55,8 +55,15 @@ The primary model is a **Random Forest Classifier** tuned with `RandomizedSearch
 ```
 
 ## Project dataset
-data/creditcard.csv (not included in repository)
-Download from Kaggle and place inside data
+The original CSV is intentionally excluded from Git (see `.gitignore`). To run the project, download the [original dataset from Kaggle](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud), extract the archive, and place `creditcard.csv` inside the repository's `data/` directory. Do not commit the downloaded dataset.
+
+After installing the requirements, run `python src/check_data.py` from the repository root. If the CSV is missing, the script prints the expected path and download link and exits with status 1. A successful summary confirms the file is readable before training.
+
+To run the dataset CLI regression tests without downloading the dataset:
+
+```bash
+python -m unittest discover -s tests -v
+```
 
 
 ## Setup
